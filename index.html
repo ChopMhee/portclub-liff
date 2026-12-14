@@ -491,12 +491,10 @@
     // จัดรูปแบบเบอร์เป็น 081-234-5678 ระหว่างพิมพ์
     function handlePhoneInput(input) {
       const digits = input.value.replace(/\D/g, '').slice(0, 10);
-      state.phoneRaw = digits;
       if (digits.length > 6) input.value = digits.slice(0, 3) + '-' + digits.slice(3, 6) + '-' + digits.slice(6);
       else if (digits.length > 3) input.value = digits.slice(0, 3) + '-' + digits.slice(3);
       else input.value = digits;
-      state.phoneFormatted = input.value;
-      validateStep1();
+      validateStep1(); // validateStep1 เก็บเบอร์จากช่องลง state ให้เอง
     }
 
     function setConsent(accepted) {
@@ -583,9 +581,7 @@
     // ล้างเบอร์ + ยินยอม (ใช้ตอน "ส่งให้เบอร์อื่น" เพราะแต่ละเบอร์ต้องยินยอมใหม่ ADR 0007)
     function resetStep1() {
       $('phone-input').value = '';
-      state.phoneRaw = '';
-      state.phoneFormatted = '';
-      setConsent(false);
+      setConsent(false); // setConsent → validateStep1 เก็บเบอร์ (ว่าง) ลง state ให้เอง
     }
 
     // ---------- เปลี่ยนขั้น ----------
