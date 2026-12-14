@@ -523,6 +523,11 @@
 
     function validateStep1() {
       const input = $('phone-input');
+      // อ่านเบอร์จากช่องกรอกทุกครั้ง ไม่เชื่อค่าเดิมในหน่วยความจำ:
+      // หลังหน้าโหลดใหม่ Chrome อาจใส่เบอร์เดิมกลับในช่องเองโดยไม่ส่งสัญญาณ input
+      // → ช่องมีเบอร์แต่ state ว่าง ปุ่มยืนยันกดไม่ได้ (บั๊ก 2026-12-14 กดย้อนกลับจากแอปกล้อง)
+      state.phoneRaw = input.value.replace(/\D/g, '').slice(0, 10);
+      state.phoneFormatted = input.value;
       const phone = state.phoneRaw;
       const isPhoneValid = /^0\d{9}$/.test(phone);
 
@@ -545,6 +550,7 @@
 
       // ปุ่มไปขั้น 2 กดได้เมื่อเบอร์ถูก + ติ๊กยินยอมแล้ว
       const ready = isPhoneValid && state.consentAccepted;
+      if (!ready) forgetStep1(); // แก้เบอร์/เอาติ๊กออก → ไม่จำของเดิมไว้ใช้ตอนโหลดใหม่
       const btn = $('btn-to-step-2');
       btn.disabled = !ready;
       btn.className = ready
@@ -556,6 +562,22 @@
       if (!isPhoneValid && !state.consentAccepted) hint.textContent = 'กรุณากรอกเบอร์โทรศัพท์ให้ครบ 10 หลัก และกดยินยอมเพื่อดำเนินการต่อ';
       else if (!isPhoneValid) hint.textContent = 'กรุณากรอกเบอร์โทรศัพท์ให้ครบ 10 หลัก';
       else hint.textContent = 'กรุณาติ๊กยินยอมเงื่อนไขด้านบนเพื่อดำเนินการต่อ';
+    }
+
+    // ---------- จำเบอร์ที่ยืนยันแล้วไว้ในแท็บนี้ ----------
+    // ตอนเปิดแอปกล้อง Android อาจปิดแท็บ Chrome ไปเพื่อคืนหน่วยความจำ กลับมาหน้าจะโหลดใหม่ทั้งหน้า
+    // → จำเบอร์ (ที่ผู้ใช้ติ๊กยินยอมแล้ว) ไว้ใน sessionStorage เพื่อพากลับขั้น 2 ได้เลย
+    // sessionStorage อยู่แค่ในแท็บนี้ ปิดแท็บแล้วหายเอง
+    const STEP1_KEY = 'sportclub-step1';
+
+    function rememberStep1() {
+      try { sessionStorage.setItem(STEP1_KEY, state.phoneRaw); } catch (e) { /* โหมดส่วนตัวบางเครื่องใช้ไม่ได้ ข้ามไป */ }
+    }
+    function forgetStep1() {
+      try { sessionStorage.removeItem(STEP1_KEY); } catch (e) { /* ข้าม */ }
+    }
+    function rememberedPhone() {
+      try { return sessionStorage.getItem(STEP1_KEY) || ''; } catch (e) { return ''; }
     }
 
     // ล้างเบอร์ + ยินยอม (ใช้ตอน "ส่งให้เบอร์อื่น" เพราะแต่ละเบอร์ต้องยินยอมใหม่ ADR 0007)
@@ -812,7 +834,7 @@
     $('consent-card').addEventListener('keydown', (e) => {
       if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); setConsent(!state.consentAccepted); }
     });
-    $('btn-to-step-2').addEventListener('click', () => goToStep(2));
+    $('btn-to-step-2').addEventListener('click', () => { rememberStep1(); goToStep(2); });
     $('btn-back-to-1').addEventListener('click', () => goToStep(1));
     $('btn-edit-phone').addEventListener('click', () => goToStep(1)); // แก้เบอร์ที่ขั้น 1 (รูปที่เลือกไว้ยังอยู่)
     // ปุ่มกล้อง/คลังภาพเป็น <label for> แตะแล้วเปิดเองไม่ต้องใช้โค้ด · โค้ดนี้แค่ให้กด Enter/Space บนคีย์บอร์ดได้ด้วย
@@ -867,9 +889,19 @@
       drawIcons();
       try {
         // ไม่มี LINE login: เปิดหน้าแล้วกรอกเบอร์ได้เลย (ADR 0008)
+        const savedPhone = rememberedPhone(); // อ่านก่อน resetStep1 เพราะ reset จะล้างทิ้ง
         resetStep1();
         clearReceiptImages();
-        goToStep(1);
+        if (savedPhone) {
+          // หน้าโหลดใหม่ระหว่างอยู่ขั้น 2 (เช่น กลับจากแอปกล้อง) → กลับขั้น 2 ด้วยเบอร์เดิม
+          $('phone-input').value = savedPhone;
+          handlePhoneInput($('phone-input')); // จัดรูปแบบ 081-234-5678
+          setConsent(true);                   // ผู้ใช้ติ๊กยินยอมไว้แล้วในแท็บนี้
+          rememberStep1();
+          goToStep(2);
+        } else {
+          goToStep(1);
+        }
       } catch (err) {
         $('fatal-msg').textContent = 'เกิดข้อผิดพลาด: ' + err.message;
         showView('view-fatal');
