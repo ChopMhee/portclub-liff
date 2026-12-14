@@ -450,6 +450,7 @@
       current: 0,            // ลำดับรูปที่กำลังดูอยู่
       sentCount: 0,          // ส่งสำเร็จไปแล้วกี่ใบ (ใช้โชว์หน้าสำเร็จ)
       firstSentImage: null,  // รูปย่อที่โชว์หน้าสำเร็จ
+      sending: false,        // กำลังส่งอยู่ (กันกดส่งซ้ำ)
     };
 
     // วาดไอคอน Lucide (ถ้าโหลดสคริปต์ไอคอนไม่ได้ หน้ายังใช้ได้ แค่ไม่มีไอคอน)
@@ -677,8 +678,10 @@
 
     function setSubmitEnabled(enabled) {
       const btn = $('btn-submit-receipt');
-      btn.disabled = !enabled;
-      btn.className = enabled
+      btn.disabled = !enabled || state.sending; // กำลังส่งอยู่ = กดซ้ำไม่ได้ แม้ renderImages จะเรียกให้เปิด
+      btn.className = state.sending
+        ? 'w-full py-4 min-h-[52px] rounded-2xl bg-gradient-to-r from-[#004A8C] to-[#0A6BC4] text-white font-semibold text-base opacity-80 flex items-center justify-center gap-2 cursor-wait transition-all'
+        : enabled
         ? 'w-full py-4 min-h-[52px] rounded-2xl bg-gradient-to-r from-[#004A8C] to-[#0A6BC4] text-white font-semibold text-base shadow-brandGlow flex items-center justify-center gap-2 active:scale-[0.98] transition-all cursor-pointer'
         : 'w-full py-4 min-h-[52px] rounded-2xl bg-slate-200 text-slate-400 font-semibold text-base flex items-center justify-center gap-2 cursor-not-allowed transition-all';
     }
@@ -739,10 +742,20 @@
 
     // ---------- ส่งใบเสร็จ ----------
     // ส่งทุกรูปในครั้งเดียว = 1 แถวในชีต (ADR 0009) · ถ้าส่งไม่สำเร็จ รูปยังอยู่ครบ กดส่งใหม่ได้เลย
+    // ระหว่างส่ง: ปุ่มส่งเป็นสถานะโหลด + ล็อกส่วนอื่นของหน้า (แก้เบอร์/เพิ่ม/ลบรูป) กันกดซ้ำหรือเปลี่ยนรูประหว่างส่ง
+    function setSending(sending) {
+      state.sending = sending;
+      $('view-step-2').classList.toggle('pointer-events-none', sending);
+      $('view-step-2').classList.toggle('opacity-60', sending);
+      $('btn-edit-phone').disabled = sending;
+      $('btn-edit-phone').classList.toggle('opacity-50', sending);
+      setSubmitEnabled(!sending && state.images.length > 0);
+    }
+
     async function submitReceipt() {
-      if (state.images.length === 0) return;
+      if (state.images.length === 0 || state.sending) return;
       $('err-upload').textContent = '';
-      setSubmitEnabled(false);
+      setSending(true);
       $('btn-rotate').disabled = true;
       $('submit-spinner').classList.remove('hidden');
       $('submit-text').textContent = 'กำลังส่ง ' + state.images.length + ' ใบ...';
@@ -761,10 +774,8 @@
       } finally {
         $('btn-rotate').disabled = false;
         $('submit-spinner').classList.add('hidden');
-        if (state.images.length > 0) {
-          $('submit-text').textContent = submitLabel();
-          setSubmitEnabled(true);
-        }
+        if (state.images.length > 0) $('submit-text').textContent = submitLabel();
+        setSending(false);
       }
     }
 
