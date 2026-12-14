@@ -163,7 +163,6 @@
                 inputmode="numeric"
                 autocomplete="tel"
                 id="phone-input"
-                maxlength="12"
                 placeholder="081-234-5678"
                 class="w-full pl-12 pr-11 py-4 rounded-2xl bg-slate-50 border-2 border-slate-200 text-lg font-semibold tracking-wider text-slate-900 placeholder:text-slate-300 placeholder:font-normal focus:bg-white focus:outline-none focus:border-brand focus:ring-4 focus:ring-brand/15 transition"
               />
@@ -490,7 +489,9 @@
     // ---------- ขั้น 1: เบอร์โทร ----------
     // จัดรูปแบบเบอร์เป็น 081-234-5678 ระหว่างพิมพ์
     function handlePhoneInput(input) {
-      const digits = input.value.replace(/\D/g, '').slice(0, 10);
+      let digits = input.value.replace(/\D/g, '');
+      if (/^66\d{9}$/.test(digits)) digits = '0' + digits.slice(2); // วางเบอร์แบบ +66 81 234 5678 → 0812345678
+      digits = digits.slice(0, 10); // ไม่ใช้ maxlength ในช่อง เพราะมันตัดข้อความที่วางก่อนเราลบช่องว่าง/ขีดออก
       if (digits.length > 6) input.value = digits.slice(0, 3) + '-' + digits.slice(3, 6) + '-' + digits.slice(6);
       else if (digits.length > 3) input.value = digits.slice(0, 3) + '-' + digits.slice(3);
       else input.value = digits;
@@ -805,7 +806,9 @@
         state.images = [];
         showSuccess();
       } catch (err) {
-        $('err-upload').textContent = err.message + ' (กดส่งอีกครั้ง)';
+        // ต่อ "(กดส่งอีกครั้ง)" เฉพาะข้อความที่ยังไม่ได้บอกว่าต้องทำอะไรต่อ (เช่น ครบโควต้า = ส่งพรุ่งนี้ ไม่ใช่กดซ้ำ)
+        const toldWhatToDo = /อีกครั้ง|ลองใหม่|พรุ่งนี้/.test(err.message);
+        $('err-upload').textContent = toldWhatToDo ? err.message : err.message + ' (กดส่งอีกครั้ง)';
       } finally {
         $('btn-rotate').disabled = false;
         $('submit-spinner').classList.add('hidden');
