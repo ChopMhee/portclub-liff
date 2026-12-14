@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#005AAA" />
   <title>สะสมแต้ม</title>
 
@@ -91,7 +91,7 @@
           </button>
           <div class="flex-1 min-w-0">
             <h1 class="text-xl font-bold tracking-tight leading-snug">ถ่ายรูปใบเสร็จ</h1>
-            <p class="text-xs text-brand-50/90 mt-0.5">ขั้นตอนที่ 2 จาก 2 • ส่งรูปใบเสร็จเพื่อสะสมแต้ม</p>
+            <p class="text-xs text-brand-50/90 mt-0.5">ขั้นตอนที่ 2 จาก 2</p>
           </div>
         </div>
         <div class="mt-4 bg-white/15 border border-white/25 rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2">
@@ -211,65 +211,6 @@
       <!-- pb-24 เว้นที่ให้แถบปุ่มส่งที่ติดขอบล่าง -->
       <section id="view-step-2" class="hidden space-y-4 pb-24">
 
-        <!-- กล่องแนะนำการถ่ายรูป (ADR 0006) -->
-        <div class="bg-[#FFFBEB] border border-[#FDE68A] rounded-3xl p-4 shadow-card space-y-3.5">
-          <h2 class="text-sm font-bold text-slate-800">📸 ถ่ายให้ชัด ไม่งั้นจะไม่ได้แต้ม</h2>
-
-          <div class="grid grid-cols-3 gap-2.5">
-            <!-- ชัด เห็นทั้งใบ -->
-            <div class="flex flex-col items-center">
-              <div class="w-full h-24 rounded-2xl bg-emerald-50/70 border-2 border-emerald-200 flex items-center justify-center p-2">
-                <svg class="w-12 h-[74px]" viewBox="0 0 56 80" fill="none" aria-hidden="true">
-                  <path d="M4 4C4 1.79 5.79 0 8 0H48C50.21 0 52 1.79 52 4V76L46 72L40 76L34 72L28 76L22 72L16 76L10 72L4 76V4Z" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
-                  <rect x="16" y="10" width="24" height="4" rx="2" fill="#0F172A"/>
-                  <rect x="12" y="20" width="32" height="2.5" rx="1.25" fill="#CBD5E1"/>
-                  <rect x="12" y="27" width="26" height="2.5" rx="1.25" fill="#CBD5E1"/>
-                  <rect x="12" y="34" width="32" height="2.5" rx="1.25" fill="#CBD5E1"/>
-                  <line x1="10" y1="44" x2="46" y2="44" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="3 2"/>
-                  <rect x="12" y="51" width="16" height="4" rx="2" fill="#06C755"/>
-                  <rect x="32" y="51" width="12" height="4" rx="2" fill="#0F172A"/>
-                  <rect x="16" y="61" width="24" height="2.5" rx="1.25" fill="#94A3B8"/>
-                </svg>
-              </div>
-              <span class="mt-1.5 text-[11px] font-semibold text-emerald-700 text-center leading-tight">✅ ชัด เห็นทั้งใบ</span>
-            </div>
-
-            <!-- เบลอ -->
-            <div class="flex flex-col items-center">
-              <div class="w-full h-24 rounded-2xl bg-white/80 border border-slate-200 flex items-center justify-center p-2">
-                <svg class="w-12 h-[74px] blur-[2px] opacity-85" viewBox="0 0 56 80" fill="none" aria-hidden="true">
-                  <path d="M4 4C4 1.79 5.79 0 8 0H48C50.21 0 52 1.79 52 4V76L46 72L40 76L34 72L28 76L22 72L16 76L10 72L4 76V4Z" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
-                  <rect x="16" y="10" width="24" height="4" rx="2" fill="#0F172A"/>
-                  <rect x="12" y="20" width="32" height="2.5" rx="1.25" fill="#94A3B8"/>
-                  <rect x="12" y="27" width="26" height="2.5" rx="1.25" fill="#94A3B8"/>
-                  <rect x="12" y="34" width="32" height="2.5" rx="1.25" fill="#94A3B8"/>
-                  <rect x="12" y="51" width="32" height="4" rx="2" fill="#0F172A"/>
-                </svg>
-              </div>
-              <span class="mt-1.5 text-[11px] font-semibold text-rose-600 text-center leading-tight">❌ เบลอ</span>
-            </div>
-
-            <!-- ไม่ครบใบ -->
-            <div class="flex flex-col items-center">
-              <div class="w-full h-24 rounded-2xl bg-white/80 border border-slate-200 flex items-end justify-center px-2 pt-2 overflow-hidden">
-                <svg class="w-12 h-14 translate-y-2" viewBox="0 0 56 56" fill="none" aria-hidden="true">
-                  <path d="M4 4C4 1.79 5.79 0 8 0H48C50.21 0 52 1.79 52 4V56H4V4Z" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
-                  <rect x="16" y="10" width="24" height="4" rx="2" fill="#0F172A"/>
-                  <rect x="12" y="22" width="32" height="2.5" rx="1.25" fill="#CBD5E1"/>
-                  <rect x="12" y="30" width="24" height="2.5" rx="1.25" fill="#CBD5E1"/>
-                  <rect x="12" y="38" width="30" height="2.5" rx="1.25" fill="#CBD5E1"/>
-                </svg>
-              </div>
-              <span class="mt-1.5 text-[11px] font-semibold text-rose-600 text-center leading-tight">❌ ไม่ครบใบ</span>
-            </div>
-          </div>
-
-          <ul class="text-xs text-slate-700 space-y-1 pt-0.5 pl-1">
-            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0"></span><span>เห็นทั้งใบ ทั้งยอดเงินและวันที่</span></li>
-            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0"></span><span>ตัวหนังสืออ่านออก ไม่มีแสงสะท้อน</span></li>
-          </ul>
-        </div>
-
         <!-- ช่องเลือกไฟล์: กล้องของมือถือ / คลังภาพ
              ซ่อนแบบ sr-only (ไม่ใช่ display:none) และเปิดผ่าน <label for> ที่ลูกค้าแตะเอง
              เพราะเบราว์เซอร์ในแอป LINE (โดยเฉพาะ iPhone) มักไม่ยอมเปิดกล้องเมื่อสั่ง .click() จากโค้ดกับช่องที่ display:none -->
@@ -337,7 +278,7 @@
           </div>
 
           <!-- แถบรูปย่อ: แตะเพื่อเลือกดู · ช่อง + ท้ายแถบไว้เพิ่มบิล -->
-          <div id="thumb-strip" class="flex gap-2 overflow-x-auto pb-1 -mx-1 px-1"></div>
+          <div id="thumb-strip" class="grid grid-cols-5 gap-2"></div>
 
           <!-- เพิ่มบิล -->
           <div id="add-more-row" class="grid grid-cols-2 gap-2">
@@ -361,6 +302,76 @@
             <span class="font-medium leading-relaxed">1 รูป = 1 บิล · ก่อนส่ง เช็กว่าทุกรูปเห็นยอดเงินและวันที่ชัดเจน</span>
           </div>
         </div>
+        <!-- กล่องแนะนำการถ่ายรูป (ADR 0006): คำเตือนหลักเห็นตลอด ตัวอย่างรูปพับไว้ กดเปิดดูได้
+             (แนวทาง B "กล้องมาก่อน": ปุ่มถ่ายรูปอยู่บนสุด ไม่ให้ตัวอย่างดันปุ่มตกใต้จอบนมือถือจอเล็ก) -->
+        <details id="photo-tips" class="group bg-[#FFFBEB] border border-[#FDE68A] rounded-3xl shadow-card">
+          <summary class="list-none [&::-webkit-details-marker]:hidden cursor-pointer select-none flex items-center gap-3 p-4 min-h-[52px] rounded-3xl focus:outline-none focus-visible:ring-4 focus-visible:ring-amber-300/60">
+            <span class="w-8 h-8 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+              <i data-lucide="lightbulb" class="w-4 h-4"></i>
+            </span>
+            <span class="flex-1 min-w-0">
+              <span class="block text-sm font-bold text-slate-800">ถ่ายให้ชัด ไม่งั้นจะไม่ได้แต้ม</span>
+              <span class="block text-xs text-amber-800 mt-0.5">เห็นทั้งใบ ทั้งยอดเงินและวันที่ · <span class="underline underline-offset-2 whitespace-nowrap group-open:hidden">ดูตัวอย่าง</span><span class="underline underline-offset-2 whitespace-nowrap hidden group-open:inline">ซ่อนตัวอย่าง</span></span>
+            </span>
+            <i data-lucide="chevron-down" class="w-5 h-5 text-amber-700 shrink-0 transition-transform group-open:rotate-180"></i>
+          </summary>
+
+          <div class="px-4 pb-4 space-y-3.5">
+          <div class="grid grid-cols-3 gap-2.5">
+            <!-- ชัด เห็นทั้งใบ -->
+            <div class="flex flex-col items-center">
+              <div class="w-full h-24 rounded-2xl bg-emerald-50/70 border-2 border-emerald-200 flex items-center justify-center p-2">
+                <svg class="w-12 h-[74px]" viewBox="0 0 56 80" fill="none" aria-hidden="true">
+                  <path d="M4 4C4 1.79 5.79 0 8 0H48C50.21 0 52 1.79 52 4V76L46 72L40 76L34 72L28 76L22 72L16 76L10 72L4 76V4Z" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+                  <rect x="16" y="10" width="24" height="4" rx="2" fill="#0F172A"/>
+                  <rect x="12" y="20" width="32" height="2.5" rx="1.25" fill="#CBD5E1"/>
+                  <rect x="12" y="27" width="26" height="2.5" rx="1.25" fill="#CBD5E1"/>
+                  <rect x="12" y="34" width="32" height="2.5" rx="1.25" fill="#CBD5E1"/>
+                  <line x1="10" y1="44" x2="46" y2="44" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="3 2"/>
+                  <rect x="12" y="51" width="16" height="4" rx="2" fill="#06C755"/>
+                  <rect x="32" y="51" width="12" height="4" rx="2" fill="#0F172A"/>
+                  <rect x="16" y="61" width="24" height="2.5" rx="1.25" fill="#94A3B8"/>
+                </svg>
+              </div>
+              <span class="mt-1.5 text-[11px] font-semibold text-emerald-700 text-center leading-tight flex items-start justify-center gap-1"><i data-lucide="check-circle-2" class="w-3.5 h-3.5 shrink-0 mt-px" aria-hidden="true"></i>ชัด เห็นทั้งใบ</span>
+            </div>
+
+            <!-- เบลอ -->
+            <div class="flex flex-col items-center">
+              <div class="w-full h-24 rounded-2xl bg-white/80 border border-slate-200 flex items-center justify-center p-2">
+                <svg class="w-12 h-[74px] blur-[2px] opacity-85" viewBox="0 0 56 80" fill="none" aria-hidden="true">
+                  <path d="M4 4C4 1.79 5.79 0 8 0H48C50.21 0 52 1.79 52 4V76L46 72L40 76L34 72L28 76L22 72L16 76L10 72L4 76V4Z" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+                  <rect x="16" y="10" width="24" height="4" rx="2" fill="#0F172A"/>
+                  <rect x="12" y="20" width="32" height="2.5" rx="1.25" fill="#94A3B8"/>
+                  <rect x="12" y="27" width="26" height="2.5" rx="1.25" fill="#94A3B8"/>
+                  <rect x="12" y="34" width="32" height="2.5" rx="1.25" fill="#94A3B8"/>
+                  <rect x="12" y="51" width="32" height="4" rx="2" fill="#0F172A"/>
+                </svg>
+              </div>
+              <span class="mt-1.5 text-[11px] font-semibold text-rose-600 text-center leading-tight flex items-start justify-center gap-1"><i data-lucide="x-circle" class="w-3.5 h-3.5 shrink-0 mt-px" aria-hidden="true"></i>เบลอ</span>
+            </div>
+
+            <!-- ไม่ครบใบ -->
+            <div class="flex flex-col items-center">
+              <div class="w-full h-24 rounded-2xl bg-white/80 border border-slate-200 flex items-end justify-center px-2 pt-2 overflow-hidden">
+                <svg class="w-12 h-14 translate-y-2" viewBox="0 0 56 56" fill="none" aria-hidden="true">
+                  <path d="M4 4C4 1.79 5.79 0 8 0H48C50.21 0 52 1.79 52 4V56H4V4Z" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+                  <rect x="16" y="10" width="24" height="4" rx="2" fill="#0F172A"/>
+                  <rect x="12" y="22" width="32" height="2.5" rx="1.25" fill="#CBD5E1"/>
+                  <rect x="12" y="30" width="24" height="2.5" rx="1.25" fill="#CBD5E1"/>
+                  <rect x="12" y="38" width="30" height="2.5" rx="1.25" fill="#CBD5E1"/>
+                </svg>
+              </div>
+              <span class="mt-1.5 text-[11px] font-semibold text-rose-600 text-center leading-tight flex items-start justify-center gap-1"><i data-lucide="x-circle" class="w-3.5 h-3.5 shrink-0 mt-px" aria-hidden="true"></i>ไม่ครบใบ</span>
+            </div>
+          </div>
+
+          <ul class="text-xs text-slate-700 space-y-1 pt-0.5 pl-1">
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0"></span><span>เห็นทั้งใบ ทั้งยอดเงินและวันที่</span></li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0"></span><span>ตัวหนังสืออ่านออก ไม่มีแสงสะท้อน</span></li>
+          </ul>
+          </div>
+        </details>
       </section>
 
       <!-- ==================== ขั้น 3: ส่งสำเร็จ ==================== -->
@@ -460,11 +471,17 @@
 
     // ---------- เรียก Apps Script ----------
     async function api(action, data = {}) {
-      const res = await fetch(API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' }, // กัน CORS preflight
-        body: JSON.stringify(Object.assign({ action }, data)), // ไม่ใช้ LINE login แล้ว (ADR 0008)
-      });
+      let res;
+      try {
+        res = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' }, // กัน CORS preflight
+          body: JSON.stringify(Object.assign({ action }, data)), // ไม่ใช้ LINE login แล้ว (ADR 0008)
+        });
+      } catch (err) {
+        // fetch พังเอง = เน็ตหลุด/ต่อเซิร์ฟเวอร์ไม่ได้ (ข้อความเดิมเป็นภาษาอังกฤษ "Failed to fetch")
+        throw new Error('เชื่อมต่อไม่ได้ ตรวจสอบอินเทอร์เน็ตแล้วลองใหม่');
+      }
       const json = await res.json();
       if (!json.ok) throw new Error(json.error);
       return json;
@@ -714,7 +731,7 @@
         btn.type = 'button';
         btn.setAttribute('aria-label', 'ดูบิลที่ ' + (index + 1));
         const selected = index === state.current;
-        btn.className = 'relative shrink-0 w-14 h-16 rounded-xl overflow-hidden border-2 transition '
+        btn.className = 'relative w-full aspect-[7/8] rounded-xl overflow-hidden border-2 transition '
           + (selected ? 'border-brand ring-2 ring-brand/25' : 'border-slate-200 opacity-80');
         const img = document.createElement('img');
         img.src = image.data;
