@@ -256,9 +256,9 @@
             </span>
           </div>
 
-          <!-- รูปที่กำลังดู (ใหญ่) -->
-          <div class="relative rounded-2xl bg-slate-900/95 overflow-hidden border border-slate-200 flex items-center justify-center min-h-[260px] max-h-[320px] p-3">
-            <img id="receipt-preview-img" alt="รูปใบเสร็จที่เลือก" class="max-h-[290px] max-w-full object-contain rounded-lg" />
+          <!-- รูปที่กำลังดู (ใหญ่) · จอเตี้ย (สูงไม่ถึง 640px เช่น 320x568) ย่อรูปลง ไม่งั้นปุ่มหมุน/ลบตกไปใต้แถบส่ง -->
+          <div class="relative rounded-2xl bg-slate-900/95 overflow-hidden border border-slate-200 flex items-center justify-center min-h-[260px] max-h-[320px] [@media(max-height:640px)]:min-h-[150px] [@media(max-height:640px)]:max-h-[165px] p-3">
+            <img id="receipt-preview-img" alt="รูปใบเสร็จที่เลือก" class="max-h-[290px] [@media(max-height:640px)]:max-h-[135px] max-w-full object-contain rounded-lg" />
             <span id="preview-number" class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-black/60 text-white text-[11px] font-semibold">บิลที่ 1</span>
           </div>
 
