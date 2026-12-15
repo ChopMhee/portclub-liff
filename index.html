@@ -445,6 +445,9 @@
     const API_URL = 'https://script.google.com/macros/s/AKfycbxPH01c-jC1CkSc7rMckaEooOwVJoHaCuONfN96DWjcLKcuxOxCpe4bf4IE7XY2P1JISg/exec';
     const MAX_SIDE = 1600;   // ย่อรูปด้านยาวสุดไม่เกินนี้
     const JPEG_QUALITY = 0.8;
+    // หน้าตาปุ่มตอนกดไม่ได้ (ใช้ทั้งปุ่มไปขั้น 2 และปุ่มส่ง · ใน HTML เขียนไว้ตรงกันเป็นค่าเริ่มต้น)
+    const BUTTON_OFF_CLASS = 'rounded-2xl bg-slate-200 text-slate-400 font-semibold text-base flex items-center justify-center gap-2 cursor-not-allowed transition-all';
+    const SUBMIT_ON_CLASS = 'w-full py-4 min-h-[52px] rounded-2xl bg-gradient-to-r from-[#004A8C] to-[#0A6BC4] text-white font-semibold text-base'; // ปุ่มส่งสีฟ้า (ใช้ทั้งตอนกดได้และตอนกำลังส่ง)
     const MAX_IMAGES = 5;    // ส่งได้ครั้งละไม่เกินกี่บิล
 
     const $ = (id) => document.getElementById(id);
@@ -554,7 +557,7 @@
       btn.disabled = !ready;
       btn.className = ready
         ? 'w-full py-4 rounded-2xl bg-brand hover:bg-brand-dark text-white font-semibold text-base shadow-brandGlow flex items-center justify-center gap-2 active:scale-[0.98] transition-all cursor-pointer'
-        : 'w-full py-4 rounded-2xl bg-slate-200 text-slate-400 font-semibold text-base flex items-center justify-center gap-2 cursor-not-allowed transition-all';
+        : 'w-full py-4 ' + BUTTON_OFF_CLASS;
 
       const hint = $('step1-hint');
       hint.classList.toggle('hidden', ready);
@@ -721,10 +724,10 @@
       const btn = $('btn-submit-receipt');
       btn.disabled = !enabled || state.sending; // กำลังส่งอยู่ = กดซ้ำไม่ได้ แม้ renderImages จะเรียกให้เปิด
       btn.className = state.sending
-        ? 'w-full py-4 min-h-[52px] rounded-2xl bg-gradient-to-r from-[#004A8C] to-[#0A6BC4] text-white font-semibold text-base opacity-80 flex items-center justify-center gap-2 cursor-wait transition-all'
+        ? SUBMIT_ON_CLASS + ' opacity-80 flex items-center justify-center gap-2 cursor-wait transition-all'
         : enabled
-        ? 'w-full py-4 min-h-[52px] rounded-2xl bg-gradient-to-r from-[#004A8C] to-[#0A6BC4] text-white font-semibold text-base shadow-brandGlow flex items-center justify-center gap-2 active:scale-[0.98] transition-all cursor-pointer'
-        : 'w-full py-4 min-h-[52px] rounded-2xl bg-slate-200 text-slate-400 font-semibold text-base flex items-center justify-center gap-2 cursor-not-allowed transition-all';
+        ? SUBMIT_ON_CLASS + ' shadow-brandGlow flex items-center justify-center gap-2 active:scale-[0.98] transition-all cursor-pointer'
+        : 'w-full py-4 min-h-[52px] ' + BUTTON_OFF_CLASS;
     }
 
     function submitLabel() {
